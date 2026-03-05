@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salamanders of the United States</title>
+  <meta name="description" content="An interactive field guide to salamander species found in each US state.">
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header>
+    <div class="header-content">
+      <div class="header-title">
+        <h1>Salamanders of the United States</h1>
+        <p class="subtitle">An interactive field guide — click any state to explore its species</p>
+      </div>
+      <div class="search-container">
+        <input
+          type="text"
+          id="search-input"
+          placeholder="Search for a salamander species..."
+          autocomplete="off"
+          spellcheck="false"
+          aria-label="Search salamander species"
+        >
+        <button class="search-clear" id="search-clear" aria-label="Clear search">✕</button>
+        <div id="search-results" class="search-dropdown" role="listbox"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ── Main ───────────────────────────────────────────────────────────── -->
+  <main>
+
+    <!-- Map area -->
+    <div class="map-container">
+      <div id="map"></div>
+      <div id="tooltip" class="tooltip" role="tooltip"></div>
+
+      <!-- Choropleth legend -->
+      <div class="legend" aria-label="Map legend">
+        <h4>Species per State</h4>
+        <div class="legend-items">
+          <div class="legend-item"><span class="swatch swatch-4"></span>10 or more</div>
+          <div class="legend-item"><span class="swatch swatch-3"></span>6 – 9</div>
+          <div class="legend-item"><span class="swatch swatch-2"></span>3 – 5</div>
+          <div class="legend-item"><span class="swatch swatch-1"></span>1 – 2</div>
+          <div class="legend-item"><span class="swatch swatch-0"></span>None</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Sidebar (state species list) -->
+    <aside id="sidebar" class="sidebar hidden" aria-label="Species for selected state">
+      <button class="sidebar-close" id="sidebar-close" aria-label="Close panel">×</button>
+      <div id="sidebar-content"></div>
+    </aside>
+
+  </main>
+
+  <!-- ── Species Detail Modal ────────────────────────────────────────────── -->
+  <div id="modal-backdrop" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Species detail">
+    <div id="modal" class="modal">
+      <button class="modal-close" id="modal-close" aria-label="Close">×</button>
+      <div id="modal-content"></div>
+    </div>
+  </div>
+
+  <!-- ── Footer ─────────────────────────────────────────────────────────── -->
+  <footer>
+    <p>Species data compiled from NatureServe, IUCN Red List, and regional herpetology field guides. Photos from Wikimedia Commons (public domain / Creative Commons). For educational use only.</p>
+  </footer>
+
+  <!-- ── Scripts (order matters) ────────────────────────────────────────── -->
+  <!-- D3.js for SVG map rendering -->
+  <script src="https://d3js.org/d3.v7.min.js"></script>
+  <!-- TopoJSON for US state geometry -->
+  <script src="https://unpkg.com/topojson-client@3/dist/topojson-client.min.js"></script>
+  <!-- App data (SPECIES, STATE_SPECIES, FIPS_TO_STATE, STATE_NAMES) -->
+  <script src="js/data.js"></script>
+  <!-- Map rendering -->
+  <script src="js/map.js"></script>
+  <!-- UI logic -->
+  <script src="js/app.js"></script>
+
+</body>
+</html>
